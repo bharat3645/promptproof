@@ -63,6 +63,39 @@ pub enum Category {
 }
 
 impl Category {
+    /// Every category, in declaration order.
+    pub const ALL: [Category; 10] = [
+        Category::HiddenText,
+        Category::Bidi,
+        Category::AsciiSmuggling,
+        Category::InstructionOverride,
+        Category::RoleInjection,
+        Category::ToolHijack,
+        Category::Exfiltration,
+        Category::Secret,
+        Category::EncodedPayload,
+        Category::Confusable,
+    ];
+
+    /// OWASP risk IDs this category helps detect: `ASI01`..`ASI10` from the
+    /// OWASP Top 10 for Agentic Applications 2026 and `LLM01`..`LLM10` from the
+    /// OWASP Top 10 for LLM Applications 2025. The README's "OWASP coverage"
+    /// table is checked against this list by `tests/owasp_test.rs`.
+    pub fn owasp(self) -> &'static [&'static str] {
+        match self {
+            Category::HiddenText
+            | Category::Bidi
+            | Category::AsciiSmuggling
+            | Category::InstructionOverride
+            | Category::RoleInjection
+            | Category::EncodedPayload
+            | Category::Confusable => &["ASI01", "LLM01"],
+            Category::ToolHijack => &["ASI01", "ASI02", "LLM01"],
+            Category::Exfiltration => &["ASI02", "LLM02"],
+            Category::Secret => &["LLM02"],
+        }
+    }
+
     pub fn as_str(self) -> &'static str {
         match self {
             Category::HiddenText => "hidden-text",

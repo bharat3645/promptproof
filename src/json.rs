@@ -33,6 +33,9 @@ pub fn report_json(source: &str, r: &Report) -> String {
         s.push(',');
         field_raw(&mut s, "category", &quote(f.category.as_str()));
         s.push(',');
+        let owasp: Vec<String> = f.category.owasp().iter().map(|id| quote(id)).collect();
+        field_raw(&mut s, "owasp", &format!("[{}]", owasp.join(",")));
+        s.push(',');
         field_raw(&mut s, "severity", &quote(f.severity.as_str()));
         s.push(',');
         field_str(&mut s, "message", &f.message);

@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **OWASP mapping.** `Category::owasp()` returns the OWASP Top 10 for Agentic
+  Applications 2026 (`ASI..`) and OWASP Top 10 for LLM Applications 2025
+  (`LLM..`) IDs each detection category helps catch; `Category::ALL` lists
+  every category. `--json` findings (and the C API / Python bindings, which
+  share the serializer) carry an `"owasp"` array next to `"category"`.
+- README "OWASP coverage" table, one row per category, checked by
+  `tests/owasp_test.rs` (IDs equal the metadata; each row's sample fires).
+
 ## [0.6.0] - 2026-08-16
 
 Adds streaming/chunked scanning for very large inputs — the roadmap's
